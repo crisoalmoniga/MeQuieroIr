@@ -216,8 +216,7 @@ class _SalimosHomeState extends State<SalimosHome> {
     final withStatus = _members
         .map((m) => MemberStatus(m, m.isAwayAt(_now, _awayThreshold)))
         .toList();
-    final active = withStatus.where((m) => !m.away).toList();
-    final ready = active.isNotEmpty && active.every((m) => m.voted);
+    final ready = isRoomReady(withStatus);
     final me = _members.where((m) => m.deviceId == myId).firstOrNull;
 
     return RoomView(

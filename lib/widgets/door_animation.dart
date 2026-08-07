@@ -28,8 +28,8 @@ class DoorAnimation extends StatelessWidget {
               gradient: ready
                   ? RadialGradient(
                       colors: [
-                        AppColors.magenta.withOpacity(0.4),
-                        AppColors.violet.withOpacity(0.15),
+                        AppColors.magenta.withValues(alpha: 0.4),
+                        AppColors.violet.withValues(alpha: 0.15),
                         Colors.transparent,
                       ],
                       stops: const [0.0, 0.6, 0.75],
@@ -81,7 +81,7 @@ class _DoorHalf extends StatelessWidget {
             end: isLeft ? Alignment.bottomRight : Alignment.bottomLeft,
             colors: const [AppColors.doorPanelStart, AppColors.doorPanelEnd],
           ),
-          border: Border.all(color: Colors.white.withOpacity(0.1)),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
           borderRadius: BorderRadius.horizontal(
             left: isLeft ? const Radius.circular(6) : Radius.zero,
             right: isLeft ? Radius.zero : const Radius.circular(6),

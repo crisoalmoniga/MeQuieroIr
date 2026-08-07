@@ -22,7 +22,7 @@ para después.
 ## 1. Backend (Supabase)
 
 Ver [`supabase/README.md`](supabase/README.md) para el paso a paso completo
-(habilitar login anónimo, aplicar `supabase/migrations/0001_init.sql`,
+(habilitar login anónimo, aplicar las migraciones de `supabase/migrations/`,
 programar la expiración de salas inactivas).
 
 ## 2. Generar los proyectos de plataforma
@@ -74,6 +74,7 @@ lib/
   theme/colors.dart            paleta del prototipo (spec §6)
 supabase/
   migrations/0001_init.sql  schema, RLS, RPCs de crear/unirse, expiración
+  migrations/0002_bump_room_activity.sql  trigger: bumpea last_activity_at en cada voto/heartbeat
 docs/spec.md                 spec de producto completo
 reference/salimos.jsx        prototipo React original (referencia de comportamiento)
 ```
@@ -96,7 +97,11 @@ reference/salimos.jsx        prototipo React original (referencia de comportamie
 
 ## Pendiente / próximos pasos
 
-- No se pudo compilar ni correr la app en este entorno (no hay Flutter SDK
-  instalado acá) — correr `flutter analyze` y probar en un dispositivo/
-  emulador real antes de considerarlo terminado.
+- `flutter analyze`, `flutter test` y `flutter build apk --debug` corren
+  limpios (verificado en CI/dev container). Falta probarla en un
+  dispositivo/emulador real contra un proyecto Supabase real — eso requiere
+  credenciales de un proyecto (ver sección 3) que todavía no se generaron.
+- Programar `expire_inactive_rooms()` con pg_cron o una Edge Function
+  programada (ver `supabase/README.md` §3) — la función y el trigger que
+  mantiene `last_activity_at` al día ya están, pero nada la dispara todavía.
 - Etapas 2-4 del spec (BLE, sync mesh, modo híbrido).

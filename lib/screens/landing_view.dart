@@ -76,7 +76,7 @@ class LandingView extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: AppColors.surface,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: Colors.white.withOpacity(0.05)),
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -96,7 +96,7 @@ class LandingView extends StatelessWidget {
                         decoration: InputDecoration(
                           hintText: 'Cómo te ven los demás',
                           hintStyle: TextStyle(
-                            color: AppColors.textMuted.withOpacity(0.6),
+                            color: AppColors.textMuted.withValues(alpha: 0.6),
                           ),
                           filled: true,
                           fillColor: AppColors.background,
@@ -107,13 +107,13 @@ class LandingView extends StatelessWidget {
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
                             borderSide: BorderSide(
-                              color: Colors.white.withOpacity(0.1),
+                              color: Colors.white.withValues(alpha: 0.1),
                             ),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
                             borderSide: BorderSide(
-                              color: Colors.white.withOpacity(0.1),
+                              color: Colors.white.withValues(alpha: 0.1),
                             ),
                           ),
                           focusedBorder: OutlineInputBorder(
@@ -142,10 +142,10 @@ class LandingView extends StatelessWidget {
                         children: [
                           Expanded(
                             child:
-                                Divider(color: Colors.white.withOpacity(0.1)),
+                                Divider(color: Colors.white.withValues(alpha: 0.1)),
                           ),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                          const Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 12),
                             child: Text(
                               'o unite a uno',
                               style: TextStyle(
@@ -156,7 +156,7 @@ class LandingView extends StatelessWidget {
                           ),
                           Expanded(
                             child:
-                                Divider(color: Colors.white.withOpacity(0.1)),
+                                Divider(color: Colors.white.withValues(alpha: 0.1)),
                           ),
                         ],
                       ),
@@ -181,7 +181,7 @@ class LandingView extends StatelessWidget {
                                   counterText: '',
                                   hintText: 'CÓDIGO',
                                   hintStyle: TextStyle(
-                                    color: AppColors.textMuted.withOpacity(0.6),
+                                    color: AppColors.textMuted.withValues(alpha: 0.6),
                                   ),
                                   filled: true,
                                   fillColor: AppColors.background,
@@ -191,13 +191,13 @@ class LandingView extends StatelessWidget {
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(10),
                                     borderSide: BorderSide(
-                                      color: Colors.white.withOpacity(0.1),
+                                      color: Colors.white.withValues(alpha: 0.1),
                                     ),
                                   ),
                                   enabledBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(10),
                                     borderSide: BorderSide(
-                                      color: Colors.white.withOpacity(0.1),
+                                      color: Colors.white.withValues(alpha: 0.1),
                                     ),
                                   ),
                                   focusedBorder: OutlineInputBorder(
@@ -211,7 +211,7 @@ class LandingView extends StatelessWidget {
                             ),
                             const SizedBox(width: 8),
                             Material(
-                              color: AppColors.cyan.withOpacity(0.15),
+                              color: AppColors.cyan.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(10),
                               child: InkWell(
                                 borderRadius: BorderRadius.circular(10),

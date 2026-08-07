@@ -15,7 +15,8 @@ con voto atado al dispositivo y reforzado por Row Level Security.
 
 ## 2. Aplicar el schema
 
-Corré `supabase/migrations/0001_init.sql` contra tu proyecto. Dos formas:
+Corré las migraciones de `supabase/migrations/` (en orden: `0001_init.sql`,
+`0002_bump_room_activity.sql`) contra tu proyecto. Dos formas:
 
 - **SQL Editor del dashboard**: pegá el contenido del archivo y ejecutalo.
 - **Supabase CLI**:

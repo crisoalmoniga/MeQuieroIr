@@ -36,3 +36,12 @@ class MemberStatus {
   bool get voted => member.voted;
   String get deviceId => member.deviceId;
 }
+
+/// El grupo está "listo" (spec §1) cuando el 100% de los miembros activos
+/// (no ausentes) votó "me quiero ir". Un grupo sin miembros activos nunca
+/// está listo, aunque la lista esté vacía por definición (`every` de una
+/// lista vacía da `true`).
+bool isRoomReady(Iterable<MemberStatus> members) {
+  final active = members.where((m) => !m.away).toList();
+  return active.isNotEmpty && active.every((m) => m.voted);
+}
