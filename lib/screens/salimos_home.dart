@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/member.dart';
@@ -179,6 +180,18 @@ class _SalimosHomeState extends State<SalimosHome> {
     });
   }
 
+  void _shareCode() {
+    final code = _roomCode;
+    if (code == null) return;
+    unawaited(
+      SharePlus.instance.share(
+        ShareParams(
+          text: 'Unite a mi grupo en "Me quiero ir" con el código $code.',
+        ),
+      ),
+    );
+  }
+
   @override
   void dispose() {
     _tickTimer?.cancel();
@@ -227,6 +240,7 @@ class _SalimosHomeState extends State<SalimosHome> {
       copied: _copied,
       iVoted: me?.voted ?? false,
       onCopyCode: _copyCode,
+      onShareCode: _shareCode,
       onToggleVote: _toggleVote,
       onLeaveRoom: _leaveRoom,
     );

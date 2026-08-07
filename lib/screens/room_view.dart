@@ -15,6 +15,7 @@ class RoomView extends StatelessWidget {
     required this.copied,
     required this.iVoted,
     required this.onCopyCode,
+    required this.onShareCode,
     required this.onToggleVote,
     required this.onLeaveRoom,
   });
@@ -26,6 +27,7 @@ class RoomView extends StatelessWidget {
   final bool copied;
   final bool iVoted;
   final VoidCallback onCopyCode;
+  final VoidCallback onShareCode;
   final VoidCallback onToggleVote;
   final VoidCallback onLeaveRoom;
 
@@ -42,35 +44,50 @@ class RoomView extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
             child: Column(
               children: [
-                InkWell(
-                  onTap: onCopyCode,
-                  borderRadius: BorderRadius.circular(8),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 8,
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          code,
-                          style: const TextStyle(
-                            color: AppColors.textPrimary,
-                            fontFamily: 'monospace',
-                            fontSize: 16,
-                            letterSpacing: 6,
-                          ),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    InkWell(
+                      onTap: onCopyCode,
+                      borderRadius: BorderRadius.circular(8),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 8,
                         ),
-                        const SizedBox(width: 8),
-                        Icon(
-                          copied ? Icons.check : Icons.copy,
-                          size: 15,
-                          color: copied ? AppColors.cyan : AppColors.textMuted,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              code,
+                              style: const TextStyle(
+                                color: AppColors.textPrimary,
+                                fontFamily: 'monospace',
+                                fontSize: 16,
+                                letterSpacing: 6,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Icon(
+                              copied ? Icons.check : Icons.copy,
+                              size: 15,
+                              color:
+                                  copied ? AppColors.cyan : AppColors.textMuted,
+                            ),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
-                  ),
+                    IconButton(
+                      onPressed: onShareCode,
+                      tooltip: 'Compartir código',
+                      icon: const Icon(
+                        Icons.ios_share,
+                        size: 17,
+                        color: AppColors.textMuted,
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 12),
                 DoorAnimation(ready: ready),

@@ -38,6 +38,15 @@ flutter create --org com.mequieroir --project-name mequieroir .
 Es seguro correrlo sobre el repo ya clonado: agrega las carpetas de
 plataforma sin tocar `lib/` ni `pubspec.yaml` existentes.
 
+Como `android/`/`ios/` no se versionan, el ícono y el splash screen
+generados (ver [sección más abajo](#ícono-y-splash-screen)) tampoco quedan
+guardados ahí — después de correr `flutter create`, generalos una vez con:
+
+```bash
+dart run flutter_launcher_icons
+dart run flutter_native_splash:create
+```
+
 ## 3. Credenciales de Supabase
 
 Creá un `env.json` (no se versiona, ver `.gitignore`) al lado de
@@ -60,6 +69,13 @@ flutter run --dart-define-from-file=env.json
 Si `env.json` falta o está vacío, la app lo avisa en pantalla en vez de
 fallar en silencio.
 
+**Windows:** si el proyecto y el SDK de Flutter viven en discos distintos
+(ej. proyecto en `D:\` y Flutter en `C:\`), el build de Android puede fallar
+raro por un bug del compilador incremental de Kotlin al resolver rutas
+relativas entre discos. Si te pasa, agregá `kotlin.incremental=false` a
+`android/gradle.properties` — pierde caché entre builds (compila un poco más
+lento) pero no afecta el resultado.
+
 ## Estructura
 
 ```
@@ -72,11 +88,23 @@ lib/
   screens/room_view.dart      UI: sala, lista de miembros, botón de voto
   widgets/door_animation.dart puerta 3D que se abre en unanimidad
   theme/colors.dart            paleta del prototipo (spec §6)
+assets/branding/              logo fuente para ícono/splash (ver abajo)
 supabase/
   migrations/0001_init.sql  schema, RLS, RPCs de crear/unirse, expiración
   migrations/0002_bump_room_activity.sql  trigger: bumpea last_activity_at en cada voto/heartbeat
 docs/spec.md                 spec de producto completo
 reference/salimos.jsx        prototipo React original (referencia de comportamiento)
+```
+
+## Ícono y splash screen
+
+Generados con `flutter_launcher_icons` y `flutter_native_splash` a partir de
+`assets/branding/` (la puerta de dos hojas con el resplandor violeta-magenta
+del spec §6). Si cambiás alguno de esos PNG, regenerá ambos con:
+
+```bash
+dart run flutter_launcher_icons
+dart run flutter_native_splash:create
 ```
 
 ## Decisiones de diseño relevantes
